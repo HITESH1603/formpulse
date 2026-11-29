@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Form from "../models/Form.js";
 import { randomBytes } from "node:crypto";
 import Response from "../models/Response.js";
+import AIReport from "../models/AIReport.js";
 import type {
   CreateFormInput,
   UpdateFormInput,
@@ -127,7 +128,10 @@ export const deleteForm = async (userId: string, formId: string) => {
 
   if (!form) throw new Error("FORM_NOT_FOUND");
 
-  await Response.deleteMany({ form: form._id });
+  await Promise.all([
+    Response.deleteMany({ form: form._id }),
+    AIReport.deleteOne({ form: form._id }),
+  ]);
 
   return form;
 };

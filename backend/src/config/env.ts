@@ -1,4 +1,4 @@
-const requiredEnvVariables = ["MONGODB_URI", "JWT_SECRET"];
+const requiredEnvVariables = ["MONGODB_URI", "JWT_SECRET", "GEMINI_API_KEY"];
 
 const validateEnv = (): void => {
   const missingVariables = requiredEnvVariables.filter(
@@ -15,5 +15,4 @@ const validateEnv = (): void => {
     throw new Error("JWT_SECRET must be at least 32 characters long");
   }
 };
-
 export default validateEnv;

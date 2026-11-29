@@ -9,6 +9,75 @@ export const notFoundHandler: RequestHandler = (req, res) => {
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof Error) {
+    if (error.message === "NO_RESPONSES_FOR_AI_ANALYSIS") {
+      res.status(400).json({
+        success: false,
+        message: "Add some responses before generating AI insights",
+      });
+      return;
+    }
+
+    if (error.message === "GEMINI_API_KEY is not configured") {
+      res.status(503).json({
+        success: false,
+        message: "AI insights are currently unavailable",
+      });
+      return;
+    }
+
+    if (
+      error.message === "Gemini returned an empty response" ||
+      error.message === "Gemini returned invalid JSON" ||
+      error.message === "Gemini returned an invalid insights structure" ||
+      error.message ===
+        "Gemini returned invalid response sentiment references" ||
+      error.message === "Gemini returned invalid evidence references"
+    ) {
+      res.status(502).json({
+        success: false,
+        message: "AI could not produce valid insights. Please try again.",
+      });
+      return;
+    }
+
+    const errorDetails = error as Error & {
+      status?: number;
+      statusCode?: number;
+      code?: string;
+    };
+
+    const errorMessage = error.message.toLowerCase();
+    const status = errorDetails.status ?? errorDetails.statusCode;
+
+    if (
+      status === 429 ||
+      errorDetails.code === "RESOURCE_EXHAUSTED" ||
+      errorMessage.includes("resource_exhausted") ||
+      errorMessage.includes("quota") ||
+      errorMessage.includes("rate limit")
+    ) {
+      res.status(429).json({
+        success: false,
+        message: "AI usage limit reached. Please try again later.",
+      });
+      return;
+    }
+
+    if (
+      status === 503 ||
+      status === 502 ||
+      status === 504 ||
+      errorDetails.code === "UNAVAILABLE" ||
+      errorMessage.includes("service unavailable")
+    ) {
+      res.status(503).json({
+        success: false,
+        message:
+          "AI service is temporarily unavailable. Please try again later.",
+      });
+      return;
+    }
+
     if (error.message === "INVALID_QUESTION_ID") {
       res.status(400).json({
         success: false,
@@ -16,6 +85,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
       });
       return;
     }
+
     if (error.message === "FORM_NOT_FOUND") {
       res.status(404).json({
         success: false,
@@ -103,6 +173,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
       });
       return;
     }
+
     if (error.message === "FORM_QUESTIONS_LOCKED") {
       res.status(409).json({
         success: false,

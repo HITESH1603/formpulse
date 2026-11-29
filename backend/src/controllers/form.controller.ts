@@ -8,6 +8,10 @@ import {
   publishForm,
   closeForm,
 } from "../services/form.service.js";
+import {
+  generateAIReport,
+  getAIReport,
+} from "../services/ai-report.service.js";
 
 export const createFormController: RequestHandler = async (req, res, next) => {
   try {
@@ -115,6 +119,43 @@ export const closeFormController: RequestHandler = async (req, res, next) => {
       success: true,
       message: "Form closed successfully",
       data: form,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const generateAIReportController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const report = await generateAIReport(
+      res.locals.userId as string,
+      req.params.id as string,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "AI report generated successfully",
+      data: report,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAIReportController: RequestHandler = async (req, res, next) => {
+  try {
+    const result = await getAIReport(
+      res.locals.userId as string,
+      req.params.id as string,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (error) {
     next(error);
