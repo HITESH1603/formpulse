@@ -1,5 +1,5 @@
 import express from "express";
-import helmet from "helmet";
+import * as helmetModule from "helmet";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.routes.js";
@@ -19,7 +19,7 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-app.use(helmet());
+app.use(helmetModule.default());
 
 app.use(
   cors({
