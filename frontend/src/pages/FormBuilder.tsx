@@ -171,9 +171,17 @@ function FormBuilder() {
     }
   };
 
+  const inputClass =
+    "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none placeholder:text-slate-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20";
+
+  const labelClass = "mb-2 block text-sm font-medium text-slate-300";
+
+  const secondaryButtonClass =
+    "rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800";
+
   if (isLoadingForm) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 text-gray-600">
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-400">
         Loading form...
       </div>
     );
@@ -181,11 +189,11 @@ function FormBuilder() {
 
   if (loadFailed) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-50">
-        <p className="text-red-600">{error}</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-950">
+        <p className="text-red-400">{error}</p>
         <button
           onClick={() => navigate("/dashboard")}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-white"
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-white transition hover:bg-indigo-500"
         >
           Back to dashboard
         </button>
@@ -194,17 +202,17 @@ function FormBuilder() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b bg-white px-6 py-4">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <header className="border-b border-slate-800 bg-slate-900/80 px-6 py-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <h1 className="text-xl font-bold text-gray-900">
+          <h1 className="text-xl font-bold text-white">
             {isEditing ? "Edit form" : "Create form"}
           </h1>
 
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className={secondaryButtonClass}
           >
             Back to dashboard
           </button>
@@ -213,11 +221,8 @@ function FormBuilder() {
 
       <main className="mx-auto max-w-3xl px-6 py-10">
         <div className="space-y-6">
-          <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <label
-              htmlFor="title"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
+          <section className="rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-sm">
+            <label htmlFor="title" className={labelClass}>
               Form title
             </label>
 
@@ -228,13 +233,10 @@ function FormBuilder() {
               onChange={(event) => setTitle(event.target.value)}
               placeholder="e.g. Customer Feedback Survey"
               maxLength={120}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className={inputClass}
             />
 
-            <label
-              htmlFor="description"
-              className="mb-2 mt-6 block text-sm font-medium text-gray-700"
-            >
+            <label htmlFor="description" className={`${labelClass} mt-6`}>
               Description
             </label>
 
@@ -245,14 +247,14 @@ function FormBuilder() {
               placeholder="Tell people what this form is about..."
               maxLength={500}
               rows={4}
-              className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className={`${inputClass} resize-none`}
             />
           </section>
 
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">Questions</h2>
-              <span className="text-sm text-gray-500">
+              <h2 className="text-lg font-semibold text-white">Questions</h2>
+              <span className="text-sm text-slate-400">
                 {questions.length} questions
               </span>
             </div>
@@ -260,10 +262,10 @@ function FormBuilder() {
             {questions.map((question, index) => (
               <div
                 key={question.id ?? index}
-                className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+                className="rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-sm"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <h3 className="font-medium text-gray-900">
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <h3 className="font-medium text-white">
                     Question {index + 1}
                   </h3>
 
@@ -272,7 +274,7 @@ function FormBuilder() {
                       type="button"
                       onClick={() => moveQuestion(index, -1)}
                       disabled={index === 0}
-                      className="rounded border px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       ↑
                     </button>
@@ -281,7 +283,7 @@ function FormBuilder() {
                       type="button"
                       onClick={() => moveQuestion(index, 1)}
                       disabled={index === questions.length - 1}
-                      className="rounded border px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       ↓
                     </button>
@@ -289,16 +291,14 @@ function FormBuilder() {
                     <button
                       type="button"
                       onClick={() => deleteQuestion(index)}
-                      className="rounded border border-red-200 px-3 py-1 text-sm text-red-600 hover:bg-red-50"
+                      className="rounded-lg border border-red-900/60 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/10"
                     >
                       Delete
                     </button>
                   </div>
                 </div>
 
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Question label
-                </label>
+                <label className={labelClass}>Question label</label>
 
                 <input
                   type="text"
@@ -308,12 +308,10 @@ function FormBuilder() {
                   }
                   placeholder="Enter your question"
                   maxLength={300}
-                  className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-indigo-500"
+                  className={`${inputClass} mb-4`}
                 />
 
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Question type
-                </label>
+                <label className={labelClass}>Question type</label>
 
                 <select
                   value={question.type}
@@ -323,7 +321,7 @@ function FormBuilder() {
                       event.target.value as QuestionType,
                     )
                   }
-                  className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-3"
+                  className={`${inputClass} mb-4`}
                 >
                   <option value="short_text">Short text</option>
                   <option value="long_text">Long text</option>
@@ -334,8 +332,10 @@ function FormBuilder() {
 
                 {(question.type === "single_choice" ||
                   question.type === "multiple_choice") && (
-                  <div className="mb-4 space-y-3">
-                    <p className="text-sm font-medium text-gray-700">Options</p>
+                  <div className="mb-5 space-y-3">
+                    <p className="text-sm font-medium text-slate-300">
+                      Options
+                    </p>
 
                     {question.options.map((option, optionIndex) => (
                       <div key={optionIndex} className="flex gap-2">
@@ -351,7 +351,7 @@ function FormBuilder() {
                             })
                           }
                           maxLength={300}
-                          className="flex-1 rounded-lg border border-gray-300 px-3 py-2"
+                          className={`${inputClass} flex-1`}
                         />
 
                         <button
@@ -364,7 +364,7 @@ function FormBuilder() {
                             })
                           }
                           disabled={question.options.length <= 2}
-                          className="rounded-lg border px-3 text-sm text-red-600 disabled:opacity-40"
+                          className="rounded-lg border border-slate-700 px-3 text-sm text-red-400 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Remove
                         </button>
@@ -379,21 +379,21 @@ function FormBuilder() {
                         })
                       }
                       disabled={question.options.length >= 20}
-                      className="text-sm font-medium text-indigo-600 disabled:opacity-40"
+                      className="text-sm font-medium text-indigo-400 transition hover:text-indigo-300 disabled:opacity-40"
                     >
                       + Add option
                     </button>
                   </div>
                 )}
 
-                <label className="flex items-center gap-2 text-sm text-gray-700">
+                <label className="flex items-center gap-2 text-sm text-slate-300">
                   <input
                     type="checkbox"
                     checked={question.required}
                     onChange={(event) =>
                       updateQuestion(index, { required: event.target.checked })
                     }
-                    className="h-4 w-4 rounded"
+                    className="h-4 w-4 rounded border-slate-600 bg-slate-800 accent-indigo-500"
                   />
                   Required question
                 </label>
@@ -405,13 +405,13 @@ function FormBuilder() {
             type="button"
             onClick={addQuestion}
             disabled={questions.length >= 50}
-            className="w-full rounded-lg border-2 border-dashed border-indigo-300 py-4 font-medium text-indigo-600 hover:bg-indigo-50 disabled:opacity-40"
+            className="w-full rounded-xl border-2 border-dashed border-slate-700 py-4 font-medium text-indigo-400 transition hover:border-indigo-500 hover:bg-indigo-500/5 disabled:opacity-40"
           >
             + Add question
           </button>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+            <p className="rounded-lg border border-red-900/60 bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {error}
             </p>
           )}
@@ -421,7 +421,7 @@ function FormBuilder() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSaving ? "Saving..." : "Save form"}
             </button>
