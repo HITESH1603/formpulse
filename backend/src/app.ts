@@ -10,8 +10,14 @@ import {
   errorHandler,
   notFoundHandler,
 } from "./middleware/error.middleware.js";
+import connectDB from "./config/db.js";
+import validateEnv from "./config/env.js";
+
+validateEnv();
 
 const app = express();
+
+app.set("trust proxy", 1);
 
 app.use(helmet());
 
@@ -24,6 +30,15 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use("/api", async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.use("/api", (req, res, next) => {
   const mutatingMethods = ["POST", "PATCH", "PUT", "DELETE"];

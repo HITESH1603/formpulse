@@ -1,4 +1,3 @@
-
 const API_BASE_URL = "/api";
 
 type ApiError = {
@@ -48,6 +47,10 @@ export const apiRequest = async <T>(
     const error = data as Partial<ApiError> | null;
 
     throw new Error(error?.message || "Something went wrong");
+  }
+
+  if (data === null) {
+    throw new Error("Unexpected response from the server.");
   }
 
   return data as T;
