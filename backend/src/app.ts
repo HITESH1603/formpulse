@@ -12,6 +12,7 @@ import {
 } from "./middleware/error.middleware.js";
 import connectDB from "./config/db.js";
 import validateEnv from "./config/env.js";
+import type { RequestHandler } from "express";
 
 validateEnv();
 
@@ -19,7 +20,10 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-app.use(helmetModule.default());
+const helmetMiddleware =
+  helmetModule.default as unknown as () => RequestHandler;
+
+app.use(helmetMiddleware());
 
 app.use(
   cors({
