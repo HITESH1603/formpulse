@@ -3,8 +3,8 @@ import Form from "../models/Form.js";
 export const getPublicForm = async (shareId: string) => {
   const form = await Form.findOne({
     shareId,
-    status: "published",
-  }).select("shareId title description questions");
+    status: { $in: ["published", "closed"] },
+  }).select("shareId title description questions status");
 
   if (!form) {
     throw new Error("PUBLIC_FORM_NOT_FOUND");
@@ -14,6 +14,7 @@ export const getPublicForm = async (shareId: string) => {
     shareId: form.shareId,
     title: form.title,
     description: form.description,
+    status: form.status,
     questions: form.questions.map((question) => ({
       id: question._id?.toString(),
       label: question.label,

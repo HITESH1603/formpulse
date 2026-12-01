@@ -187,6 +187,19 @@ const PublicForm = () => {
     );
   }
 
+  if (form.status === "closed") {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-center text-slate-300">
+        <div>
+          <h1 className="text-2xl font-semibold text-white">Form Closed</h1>
+          <p className="mt-2 text-slate-400">
+            This form is no longer accepting responses.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   if (submitted) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4">

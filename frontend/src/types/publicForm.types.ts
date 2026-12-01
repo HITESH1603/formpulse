@@ -24,3 +24,11 @@ export interface SubmitResponseInput {
     value: AnswerValue;
   }[];
 }
+
+export interface PublicFormData {
+  shareId: string;
+  title: string;
+  description: string;
+  status: "published" | "closed";
+  questions: PublicQuestion[];
+}

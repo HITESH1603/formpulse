@@ -1,4 +1,3 @@
-
 export type QuestionType =
   | "short_text"
   | "long_text"
@@ -37,3 +36,4 @@ export interface UpdateFormInput {
   description?: string;
   questions?: Question[];
 }
+
