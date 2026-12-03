@@ -1,4 +1,4 @@
-# FormPulse AI
+# FormPulse 
 
 A full-stack survey platform: build a form, share a public link, collect anonymous responses and read the results as charts. Built end to end with React, Express, TypeScript and MongoDB, and deployed on free-tier cloud services. AI-powered insights are in development (see [Roadmap](#roadmap)).
 
